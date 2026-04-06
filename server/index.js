@@ -17,6 +17,7 @@ app.use(helmet());
 
 const allowedOrigins = [
   process.env.CLIENT_URL,
+  'https://streakly-liard.vercel.app',
   'http://localhost:5173',
   'http://localhost:3000',
 ].filter(Boolean);
