@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://streakly-2gfe.onrender.com';
+// Force production build to always use Render URL, bypassing potentially stale/wrong Vercel env vars
+const API_URL = import.meta.env.MODE === 'production' 
+  ? 'https://streakly-2gfe.onrender.com' 
+  : 'http://localhost:5000';
 
 const api = axios.create({
   baseURL: API_URL,
